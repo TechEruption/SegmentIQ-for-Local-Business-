@@ -1,6 +1,6 @@
 # Retail Customer Intelligence — RFM & Cohort dashboard
 
-## live demo
+# Spend few minutes and Save many hours 
 https://segmentiq-for-local-businesses.netlify.app/
 
 
