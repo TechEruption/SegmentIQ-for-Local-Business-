@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · SegmentIQ</title>
+<meta name="description" content="Interactive RFM segmentation and cohort retention dashboard in INR.">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app">
+<header class="site-header appbar" id="hdr">
+  <div class="hdr-in wide">
+    <a class="brand" href="index.html" aria-label="SegmentIQ home"><img class="brand-logo" src="img/logo-light.png" alt="SegmentIQ"></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a class="on" href="app.html">Dashboard</a><a href="pricing.html" target="_blank" rel="noopener">Pricing</a></nav>
+    <button class="btn btn-primary btn-sm" id="dataBtn"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Upload data</button>
+    <button class="iconbtn sq" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="iconbtn sq" id="paneBtn" title="Show / hide filters" aria-label="Filters"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span class="badge" id="fcount" hidden></span></button>
+  </div>
+</header>
+<section class="empty" id="empty">
+  <div class="empty-card">
+    <div class="eicon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></div>
+    <h1>Bring your data to life</h1>
+    <p>Upload your orders and get RFM segments, cohort retention and next actions in seconds. Everything runs in your browser.</p>
+    <div class="cta"><button class="btn btn-primary" id="emptyUpload">Upload your data</button><button class="btn btn-ghost" id="emptyTpl">Download CSV template</button></div>
+    <ul class="checks"><li>CSV · Excel · JSON</li><li>Auto column matching</li><li>USD, GBP, EUR → ₹</li><li>Nothing leaves your device</li></ul>
+    <small>Want to look first? <a href="index.html#preview">See the live preview</a></small>
+  </div>
+</section>
+<div class="pagebar">
+  <div class="ptitle"><h1>Customer analysis</h1><p id="psub">RFM segmentation &amp; cohort retention</p></div>
+  <div class="pactions"><button class="btn btn-ghost btn-sm" id="exportBtn">Export CSV</button><button class="btn btn-dark btn-sm" id="printBtn">Print / PDF</button></div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Report sections"><a href="#overview" class="on"><b>1</b>Overview</a><a href="#segments"><b>2</b>Segments</a><a href="#retention"><b>3</b>Retention</a><a href="#actions"><b>4</b>Actions</a></nav>
+<div class="subbar" id="subbar"></div>
+<div class="app" id="app">
+  <main class="canvas">
+    <section class="rsec" id="overview">
+      <div class="sec-h"><span class="n">1</span><div><h2>Overview</h2><p>How is the business performing in the selected period?</p></div></div>
+      <p class="take" id="take-overview"></p>
+      <section class="kpis" data-viz="kpis"><div class="card skeleton"></div></section>
+      <article class="card summary"><header><div><h3>Executive summary</h3><p class="sub">The few things worth knowing right now. They update as you filter.</p></div></header><div class="viz" data-viz="summary"></div></article>
+      <div class="grid">
+        <article class="card c8"><header><div><h3>Revenue by month and segment</h3><p class="sub">Each bar is split by customer segment. Faded months are outside the selected period.</p></div><span class="hint">Click a month to focus it</span></header><div class="viz" data-viz="trend"></div></article>
+        <article class="card c4"><header><div><h3>Revenue by region</h3><p class="sub">Where the revenue comes from in this period.</p></div><span class="hint">Click to filter</span></header><div class="viz" data-viz="country"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="segments">
+      <div class="sec-h"><span class="n">2</span><div><h2>Customer segments</h2><p>Who are your best and weakest customers, and what should you do about each group?</p></div></div>
+      <p class="take" id="take-segments"></p>
+      <div class="grid">
+        <article class="card c4"><header><div><h3>Revenue share by segment</h3><p class="sub">How much each group contributes.</p></div><span class="hint">Click to filter</span></header><div class="viz" data-viz="donut"></div></article>
+        <article class="card c8"><header><div><h3>Segment playbook</h3><p class="sub">Size, value and the recommended action for every segment.</p></div><span class="hint">Click a row to filter</span></header><div class="viz" data-viz="segtable"></div></article>
+        <article class="card c5"><header><div><h3>RFM grid</h3><p class="sub">Customers by recency score (across) and frequency score (up). Top right is best.</p></div></header><div class="viz" data-viz="rfgrid"></div></article>
+        <article class="card c7"><header><div><h3>Top customers</h3><p class="sub">Your 10 highest-revenue customers in the period.</p></div></header><div class="viz" data-viz="topcust"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="retention">
+      <div class="sec-h"><span class="n">3</span><div><h2>Retention</h2><p>Do customers come back after their first purchase?</p></div></div>
+      <p class="take" id="take-retention"></p>
+      <div class="grid">
+        <article class="card c8"><header><div><h3>Cohort retention</h3><p class="sub">Share of each month's new customers who bought again, by months since first order.</p></div><span class="hint">Click a cohort</span></header><div class="viz" data-viz="cohort"></div></article>
+        <article class="card c4"><header><div><h3>How to read this</h3><p class="sub">Average retention across all cohorts.</p></div></header><div class="viz" data-viz="cohortguide"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="actions">
+      <div class="sec-h"><span class="n">4</span><div><h2>Recommended actions</h2><p>Where is revenue leaking, and what should you do next?</p></div></div>
+      <div class="grid">
+        <article class="card c7"><header><div><h3>Key insights</h3><p class="sub">Generated from the filtered data.</p></div></header><div class="viz" data-viz="insights"></div></article>
+        <article class="card c5"><header><div><h3>Data and method</h3><p class="sub">What this analysis is based on.</p></div></header><div class="viz" data-viz="method"></div></article>
+      </div>
+    </section>
+    <div data-viz="takeaways" hidden></div>
+  </main>
+  <aside class="pane" id="pane" data-viz="filters"></aside>
+</div>
+<footer class="site-footer" id="ftr"></footer>
+
+<div class="modal" id="dataModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <header><h2 id="dmTitle">Bring your own data</h2><button class="x" id="dmClose" aria-label="Close">×</button></header>
+    <div class="body">
+      <div class="drop" id="drop">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <b>Drop a file here, or click to browse</b>
+        <span>CSV · TSV · Excel (.xlsx, .xls) · JSON — one row per order line</span>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.json" hidden>
+      </div>
+      <div id="dmStatus" class="status" hidden></div>
+      <div id="dmMap" hidden>
+        <h4>Match your columns</h4>
+        <div class="maprow" id="mapGrid"></div>
+        <h4>Currency of your data</h4>
+        <div class="cur">
+          <select id="curSel"><option value="1">Indian Rupee (₹)</option><option value="83">US Dollar ($)</option><option value="105">British Pound (£)</option><option value="90">Euro (€)</option><option value="22.6">UAE Dirham (AED)</option></select>
+          <label>1 unit = ₹ <input type="number" id="rate" value="1" min="0" step="0.01"></label>
+          <small>Everything is shown in ₹. Rates are approximate; edit if you need an exact one.</small>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="dmGo">Build dashboard</button><button class="btn btn-ghost btn-sm" id="dmCancel">Choose another file</button></div>
+      </div>
+      <div class="foot">
+        <button class="linkbtn" id="dmTemplate">Download CSV template</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script src="js/layout.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

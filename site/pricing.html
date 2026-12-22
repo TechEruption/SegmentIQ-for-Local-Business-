@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<title>Pricing · SegmentIQ</title>
+<meta name="description" content="Simple SegmentIQ pricing in Indian rupees. Start free.">
+</head>
+<body class="landing" data-page="pricing">
+<header class="site-header light" id="hdr"></header>
+<main id="top">
+<section class="page-hero"><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap reveal"><span class="tag">Pricing</span><h1>Simple pricing, in rupees</h1><p>Start free and upgrade when your team grows. No hidden fees, cancel any time.</p>
+    <div class="toggle" id="billing"><button class="on" data-m="m">Monthly</button><button data-m="y">Yearly <em>save 20%</em></button></div></div></section>
+<section class="sec tight"><div class="wrap">
+  <div class="pgrid">
+    <article class="plan tilt reveal"><h3>Starter</h3><p class="sub">For trying it out and small shops</p>
+      <div class="price"><b>₹0</b><span>/ forever</span></div><small class="bill">Free, no card needed</small>
+      <ul><li>All 8 dashboard views</li><li>CSV, Excel and JSON upload</li><li>Rupee formatting (lakh / crore)</li><li>Runs fully in your browser</li></ul>
+      <a class="btn btn-dark" href="app.html?upload">Start free</a></article>
+    <article class="plan featured tilt reveal" style="--i:1"><span class="ribbon">Most popular</span><h3>Growth</h3><p class="sub">For growing D2C and retail teams</p>
+      <div class="price"><b data-m="799" data-y="639">₹799</b><span>/ month</span></div><small class="bill" data-m="Billed monthly" data-y="Billed ₹7,668 yearly">Billed monthly</small>
+      <ul><li>Everything in Starter</li><li>Files up to 10 lakh order lines</li><li>PDF &amp; image export <em>(soon)</em></li><li>Saved reports <em>(soon)</em></li></ul>
+      <button class="btn btn-primary" data-plan="growth">Choose Growth</button></article>
+    <article class="plan tilt reveal" style="--i:2"><h3>Scale</h3><p class="sub">For multi-brand teams and agencies</p>
+      <div class="price"><b data-m="2,499" data-y="1,999">₹2,499</b><span>/ month</span></div><small class="bill" data-m="Billed monthly" data-y="Billed ₹23,988 yearly">Billed monthly</small>
+      <ul><li>Everything in Growth</li><li>Unlimited workspaces <em>(soon)</em></li><li>Scheduled email digests <em>(soon)</em></li><li>Priority support</li></ul>
+      <button class="btn btn-dark" data-plan="scale">Choose Scale</button></article>
+  </div>
+  <p class="fine">Prices exclude 18% GST. You pay by email: send your details and we reply with an invoice and payment instructions (UPI or bank transfer).</p>
+</div></section>
+<section class="sec alt"><div class="wrap narrow">
+  <div class="sec-head reveal"><span class="tag">Compare</span><h2>What's in each plan</h2></div>
+  <div class="tablewrap reveal"><table class="cmp">
+    <thead><tr><th></th><th>Starter</th><th class="hl">Growth</th><th>Scale</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard views (KPIs, trend, cohorts, RFM…)</td><td>8</td><td class="hl">8</td><td>8</td></tr>
+      <tr><td>CSV, Excel, JSON upload</td><td>✓</td><td class="hl">✓</td><td>✓</td></tr>
+      <tr><td>Currency conversion to ₹</td><td>✓</td><td class="hl">✓</td><td>✓</td></tr>
+      <tr><td>Largest file (order lines)</td><td>1 lakh</td><td class="hl">10 lakh</td><td>50 lakh</td></tr>
+      <tr><td>PDF &amp; image export</td><td>–</td><td class="hl">Soon</td><td>Soon</td></tr>
+      <tr><td>Saved reports</td><td>–</td><td class="hl">Soon</td><td>Soon</td></tr>
+      <tr><td>Workspaces</td><td>1</td><td class="hl">3</td><td>Unlimited</td></tr>
+      <tr><td>Support</td><td>Community</td><td class="hl">Email</td><td>Priority</td></tr>
+    </tbody></table></div>
+  <p class="fine">Questions about plans? <a href="faq.html" style="color:var(--accent)">Read the FAQ</a>.</p>
+</div></section>
+</main>
+
+<div class="ck-modal" id="ck" hidden>
+  <div class="ck-sheet" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+    <button class="ck-x" id="ckClose" aria-label="Close">×</button>
+    <div class="ck-grid">
+      <aside class="ck-sum">
+        <span class="tag">Your order</span>
+        <h3 id="ckTitle">Order summary</h3>
+        <div class="ck-plans" id="ckPlans">
+          <button type="button" data-p="growth">Growth</button><button type="button" data-p="scale">Scale</button>
+        </div>
+        <div class="ck-bill" id="ckBill"><button type="button" data-b="m">Monthly</button><button type="button" data-b="y">Yearly <em>-20%</em></button></div>
+        <dl class="ck-lines">
+          <div><dt id="ckName">Growth</dt><dd id="ckSub">₹0</dd></div>
+          <div><dt>GST (18%)</dt><dd id="ckGst">₹0</dd></div>
+          <div class="tot"><dt>Total payable</dt><dd id="ckTot">₹0</dd></div>
+        </dl>
+        <p class="ck-note" id="ckNote"></p>
+        <ol class="ck-steps"><li>Fill in your details</li><li>Click <b>Pay by mail</b>. An email opens, ready to send</li><li>We reply with an invoice and UPI / bank details</li></ol>
+      </aside>
+      <form class="ck-form" id="ckForm" novalidate>
+        <h3>Your details</h3>
+        <label>Full name *<input name="name" required autocomplete="name"></label>
+        <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone *<input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+        <label>Company / business<input name="company" autocomplete="organization"></label>
+        <label>GSTIN <small>(optional, for GST invoice)</small><input name="gstin" maxlength="15" placeholder="22AAAAA0000A1Z5" style="text-transform:uppercase"></label>
+        <label>City, state<input name="city" autocomplete="address-level2"></label>
+        <label>Team size<select name="team"><option>Just me</option><option>2–5</option><option>6–20</option><option>21–100</option><option>100+</option></select></label>
+        <label class="wide">Notes<textarea name="notes" rows="2" placeholder="Anything we should know?"></textarea></label>
+        <label class="chk wide"><input type="checkbox" name="ok" required> I agree to be contacted by email about this order.</label>
+        <p class="ck-err" id="ckErr" hidden></p>
+        <div class="ck-actions">
+          <a class="btn btn-primary" id="ckMail" href="#">Pay by mail</a>
+          <a class="btn btn-ghost" id="ckGmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+          <button type="button" class="linkbtn" id="ckCopy">Copy details</button>
+        </div>
+        <p class="ck-safe">🔒 Never send card or bank passwords by email. We only ask for the details above.</p>
+        <p class="ck-done" id="ckDone" hidden>Your email draft should now be open. Press <b>Send</b> to place the order. We'll reply with an invoice and payment instructions. If nothing opened, use <b>Open in Gmail</b> or <b>Copy details</b>.</p>
+      </form>
+    </div>
+  </div>
+</div>
+<footer class="site-footer" id="ftr"></footer>
+<script src="js/layout.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

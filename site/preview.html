@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · SegmentIQ</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Interactive RFM segmentation and cohort retention dashboard in INR.">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-mode="preview">
+<header class="site-header appbar" id="hdr">
+  <div class="hdr-in wide">
+    <a class="brand" href="index.html" aria-label="SegmentIQ home"><img class="brand-logo" src="img/logo-light.png" alt="SegmentIQ"></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a class="on" href="app.html">Dashboard</a><a href="#">Pricing</a></nav>
+  </div>
+</header>
+
+<div class="pagebar">
+  <div class="ptitle"><h1>Customer analysis</h1><p id="psub">RFM segmentation &amp; cohort retention</p></div>
+  <div class="pactions"><button class="btn btn-ghost btn-sm" id="exportBtn">Export CSV</button><button class="btn btn-dark btn-sm" id="printBtn">Print / PDF</button></div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Report sections"><a href="#overview" class="on"><b>1</b>Overview</a><a href="#segments"><b>2</b>Segments</a><a href="#retention"><b>3</b>Retention</a><a href="#actions"><b>4</b>Actions</a></nav>
+<div class="subbar" id="subbar"></div>
+<div class="app" id="app">
+  <main class="canvas">
+    <section class="rsec" id="overview">
+      <div class="sec-h"><span class="n">1</span><div><h2>Overview</h2><p>How is the business performing in the selected period?</p></div></div>
+      <p class="take" id="take-overview"></p>
+      <section class="kpis" data-viz="kpis"><div class="card skeleton"></div></section>
+      <article class="card summary"><header><div><h3>Executive summary</h3><p class="sub">The few things worth knowing right now. They update as you filter.</p></div></header><div class="viz" data-viz="summary"></div></article>
+      <div class="grid">
+        <article class="card c8"><header><div><h3>Revenue by month and segment</h3><p class="sub">Each bar is split by customer segment. Faded months are outside the selected period.</p></div><span class="hint">Click a month to focus it</span></header><div class="viz" data-viz="trend"></div></article>
+        <article class="card c4"><header><div><h3>Revenue by region</h3><p class="sub">Where the revenue comes from in this period.</p></div><span class="hint">Click to filter</span></header><div class="viz" data-viz="country"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="segments">
+      <div class="sec-h"><span class="n">2</span><div><h2>Customer segments</h2><p>Who are your best and weakest customers, and what should you do about each group?</p></div></div>
+      <p class="take" id="take-segments"></p>
+      <div class="grid">
+        <article class="card c4"><header><div><h3>Revenue share by segment</h3><p class="sub">How much each group contributes.</p></div><span class="hint">Click to filter</span></header><div class="viz" data-viz="donut"></div></article>
+        <article class="card c8"><header><div><h3>Segment playbook</h3><p class="sub">Size, value and the recommended action for every segment.</p></div><span class="hint">Click a row to filter</span></header><div class="viz" data-viz="segtable"></div></article>
+        <article class="card c5"><header><div><h3>RFM grid</h3><p class="sub">Customers by recency score (across) and frequency score (up). Top right is best.</p></div></header><div class="viz" data-viz="rfgrid"></div></article>
+        <article class="card c7"><header><div><h3>Top customers</h3><p class="sub">Your 10 highest-revenue customers in the period.</p></div></header><div class="viz" data-viz="topcust"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="retention">
+      <div class="sec-h"><span class="n">3</span><div><h2>Retention</h2><p>Do customers come back after their first purchase?</p></div></div>
+      <p class="take" id="take-retention"></p>
+      <div class="grid">
+        <article class="card c8"><header><div><h3>Cohort retention</h3><p class="sub">Share of each month's new customers who bought again, by months since first order.</p></div><span class="hint">Click a cohort</span></header><div class="viz" data-viz="cohort"></div></article>
+        <article class="card c4"><header><div><h3>How to read this</h3><p class="sub">Average retention across all cohorts.</p></div></header><div class="viz" data-viz="cohortguide"></div></article>
+      </div>
+    </section>
+
+    <section class="rsec" id="actions">
+      <div class="sec-h"><span class="n">4</span><div><h2>Recommended actions</h2><p>Where is revenue leaking, and what should you do next?</p></div></div>
+      <div class="grid">
+        <article class="card c7"><header><div><h3>Key insights</h3><p class="sub">Generated from the filtered data.</p></div></header><div class="viz" data-viz="insights"></div></article>
+        <article class="card c5"><header><div><h3>Data and method</h3><p class="sub">What this analysis is based on.</p></div></header><div class="viz" data-viz="method"></div></article>
+      </div>
+    </section>
+    <div data-viz="takeaways" hidden></div>
+  </main>
+  <aside class="pane" id="pane" data-viz="filters"></aside>
+</div>
+<div class="tip" id="tip"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

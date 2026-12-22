@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<title>FAQ · SegmentIQ</title>
+<meta name="description" content="Answers about uploading data, privacy, segments and pricing in SegmentIQ.">
+</head>
+<body class="landing" data-page="faq">
+<header class="site-header light" id="hdr"></header>
+<main id="top">
+<section class="page-hero"><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap reveal"><span class="tag">FAQ</span><h1>Frequently asked questions</h1><p>Everything about uploading data, privacy and how the numbers are built.</p>
+    <input class="search" id="q" type="search" placeholder="Search questions…" aria-label="Search questions"></div></section>
+<section class="sec tight"><div class="wrap narrow">
+  <h3 class="grp">Getting started</h3>
+  <div class="faq">
+    <details open id="columns"><summary>What columns does my file need?</summary><p>At minimum a customer identifier, an order date, and either an amount or a unit price (with optional quantity). Order ID and region are optional but improve results. Accepted formats are CSV, TSV, Excel (.xlsx, .xls) and JSON. A template is available from the footer or the upload window.</p></details>
+    <details><summary>My column names are different. Will it still work?</summary><p>Common names (Invoice, Order Date, Customer ID, Qty, Price, State and many more) are matched automatically. You can change any match before building the dashboard.</p></details>
+    <details><summary>How big a file can I use?</summary><p>CSV files with a few hundred thousand rows work smoothly. Large Excel files are slower, so exporting to CSV first is recommended.</p></details>
+    <details><summary>Why does the dashboard open empty?</summary><p>SegmentIQ only shows your own numbers. Upload a file and the dashboard builds instantly. The sample data you see in the landing-page preview is for illustration only.</p></details>
+  </div>
+  <h3 class="grp">Privacy and currency</h3>
+  <div class="faq">
+    <details id="privacy"><summary>Is my data uploaded anywhere?</summary><p>No. Parsing and analysis happen in your browser, nothing is sent to a server and nothing is stored. Close the tab and it is gone.</p></details>
+    <details><summary>My data is in dollars or pounds. What happens?</summary><p>Choose the source currency while uploading and every value is converted to ₹ using an editable rate, so you can enter your own.</p></details>
+    <details><summary>Are dates read day-first?</summary><p>Yes. 03/04/2025 is read as 3 April 2025, which is the Indian convention. ISO dates (2025-04-03) and Excel dates also work.</p></details>
+  </div>
+  <h3 class="grp">How the numbers work</h3>
+  <div class="faq">
+    <details id="segments"><summary>How are segments decided?</summary><p>Each customer is scored 1–5 on Recency (days since last order), Frequency (distinct orders) and Monetary value (total spend) using quintiles. Rules then map scores to six segments: Champions, Loyal, New, Promising, At Risk and Hibernating.</p></details>
+    <details><summary>What is a cohort?</summary><p>A cohort is the group of customers whose first order was in the same month. The retention table shows what share of each cohort ordered again in the following months.</p></details>
+    <details><summary>Do refunds and cancellations count?</summary><p>No. Rows with non-positive amounts or quantities, and order IDs that start with C followed by digits (a common cancellation marker), are removed before analysis.</p></details>
+  </div>
+  <h3 class="grp">Plans</h3>
+  <div class="faq">
+    <details><summary>Is it really free?</summary><p>Yes, the Starter plan is free. Paid plans are on the <a href="pricing.html" style="color:var(--accent)">pricing page</a>.</p></details>
+    <details><summary>How do I pay for a paid plan?</summary><p>Choose a plan, enter your details and click Pay by mail. An email opens addressed to us with your order, and we reply with an invoice and UPI or bank transfer details. Please never send card details by email.</p></details>
+  </div>
+  <p class="fine" id="none" hidden>No questions match your search.</p>
+</div></section>
+</main>
+<footer class="site-footer" id="ftr"></footer>
+<script src="js/layout.js"></script>
+<script src="js/landing.js"></script>
+<script>
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.faq details')];
+q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();let n=0;items.forEach(d=>{const ok=!s||d.textContent.toLowerCase().includes(s);d.hidden=!ok;if(ok)n++;if(s&&ok)d.open=true});
+document.querySelectorAll('.grp').forEach(g=>{g.hidden=!!s&&![...g.nextElementSibling.children].some(c=>!c.hidden)});document.getElementById('none').hidden=n>0});
+if(location.hash){const d=document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true}
+</script>
+</body>
+</html>
