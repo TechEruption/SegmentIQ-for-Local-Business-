@@ -1,13 +1,8 @@
 # Retail Customer Intelligence — RFM & Cohort dashboard
 
-A Power BI–style, fully static dashboard. Python prepares the sample data (or the browser imports yours); the browser does all
-aggregation, so every chart cross-filters every other chart. No backend, no build step.
+## live demo
+https://segmentiq-for-local-businesses.netlify.app/
 
-```
-analysis/generate_data.py  → analysis/transactions.csv   (synthetic; swap for a real dataset)
-analysis/analyze.py        → site/data/demo.json    (clean → RFM scores → segments)
-site/                      → static dashboard (HTML + CSS + vanilla JS modules, no dependencies)
-```
 
 ## Pages
 - `site/index.html`: 3D landing page (hero, features, how it works, dark auto-scrolling live preview). The header's **Pricing** link opens `pricing.html` in a new tab.
